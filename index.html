@@ -246,5 +246,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden){buscarVer
 setInterval(()=>{if(!document.hidden)buscarVersionNueva()},10*60*1000);
 </script>
 <script>fetch("sw.js",{cache:"no-cache"}).then(r=>r.text()).then(t=>{const m=t.match(/coches-v(\d+)/);document.getElementById("ver").textContent=m?"versión "+m[1]:""}).catch(()=>{})</script>
+<!-- Contador de visitas (GoatCounter): solo cuenta visitas, no cambia nada de la app -->
+<script data-goatcounter="https://lorenzito.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
