@@ -245,7 +245,12 @@ async function buscarVersionNueva(){try{const h=await huellaPublicada();if(HUELL
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){buscarVersionNueva();carga(false)}});
 setInterval(()=>{if(!document.hidden)buscarVersionNueva()},10*60*1000);
 </script>
-<script>fetch("sw.js",{cache:"no-cache"}).then(r=>r.text()).then(t=>{const m=t.match(/coches-v(\d+)/);document.getElementById("ver").textContent=m?"versión "+m[1]:""}).catch(()=>{})</script>
+<script>
+// Cambiar APP_VERSION en cada actualización.
+const APP_VERSION = "2026.12.22-1";
+// Pie: versión y fecha de la última actualización (la fecha sale de APP_VERSION, no hay que tocarla aparte)
+{ const f = APP_VERSION.split("-")[0].split("."); document.getElementById("ver").textContent = `Versión ${APP_VERSION} · Actualizada el ${f[2]}/${f[1]}/${f[0]}`; }
+</script>
 <!-- Contador de visitas VISITAS-LORENZITO: anónimo (sin IPs ni cookies), no cambia nada de la app -->
 <script>
 (function(){try{
